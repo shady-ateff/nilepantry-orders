@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width ,initial-scale=1.0" />
+    <title>order status</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a href="#main-content" id="skip-link">Skip To the main content</a>
+
+    <header>
+      <span id="logo">NilePantry</span>
+      <nav>
+        <a href="#" class="nav-a">Help</a>
+        <a href="#" class="nav-a">My Orders</a>
+      </nav>
+    </header>
+    <main id="main-content">
+      <section class="status-card">
+          <h1>Order: NP-MAA-29874</h1>
+          <p class="order-status">Out for delivery</p>
+          <p>Arriving at about 19:15</p>
+      </section>
+
+     <div class="left-col">
+          <section>
+              <h2>Order Progress</h2>
+              <ol> 
+                <li><span>Order placed</span> <span>18:42</span>
+                     <span class="list-status">done</span></li>
+                <li>
+                  <span>Confirmed by the store</span> <span>18:44</span>
+                  <span class="list-status">done</span>
+                </li>
+                <li><span>Being packed</span> <span>18:47</span> <span class="list-status">done</span></li>
+                <li>
+                  <span>Out for delivery</span> <span>18:58</span> <span class="list-status">done</span>
+                </li>
+                <li><span>Delivered</span> <span id="not-yet" class="list-status" >not yet</span></li>
+              </ol>
+          </section>
+    
+          <section>
+              <h2>Your items (6)</h2>
+              <table>
+                <caption>
+                  Invoice items in Order #NP-MAA-29874
+                </caption>
+                <thead>
+                   <tr>
+                    <th>Items</th>
+                    <th>Qty</th>
+                    <th>Total EGP</th>
+                  </tr>
+                </thead>
+        
+                <tbody>
+                  <tr>
+                    <td>Full-cream milk 1 L</td>
+                    <td>2</td>
+                    <td>84.00</td>
+                  </tr>
+                  <tr>
+                    <td>Baladi bread pack of 10</td>
+                    <td>1</td>
+                    <td>15.00</td>
+                  </tr>
+                  <tr>
+                    <td>White eggs tray of 30</td>
+                    <td>1</td>
+                    <td>210.00</td>
+                  </tr>
+                  <tr>
+                    <td>Tomatoes 1 kg</td>
+                    <td>2</td>
+                    <td>50.00</td>
+                  </tr>
+                  <tr>
+                    <td>Basmati rice 1 kg</td>
+                    <td>1</td>
+                    <td>95.00</td>
+                    <tr></tr>
+                    <td>Roumy cheese 250 g</td>
+                    <td>1</td>
+                    <td>120.00</td>
+                  </tr>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td>Subtotal</td>
+                    <td></td>
+                    <td>574.00</td>
+                  </tr>
+                  <tr>
+                    <td>Delivery fee</td>
+                    <td></td>
+                    <td>20.00</td>
+                  </tr>
+                  <tr>
+                    <td>Discount(WELCOME30)</td>
+                    <td></td>
+                    <td>-30.00</td>
+                  </tr>
+                  <tr>
+                    <td>Total</td>
+                    <td></td>
+                    <td>564.00</td>
+                  </tr>
+                </tfoot>
+              </table>
+          </section>
+     </div>
+      <div class="right-col">
+          <section>
+              <h2>Delivery details</h2>
+              <p>From: NilePantry Maadi, Road 9</p>
+              <p>To: Degla, Maadi</p>
+              <p>Rider: Ahmed (motorbike)</p>
+              <p>Payment: Cash on delivery</p>
+        
+          </section>
+          <section>
+              <h2>Need help with this order?</h2>
+              <form action="#">
+                <label for="ord">Order number</label>
+                <input id="ord" value="NP-MAA-29874" />
+                <label for="mobile">Mobile number</label>
+                <input id="mobile" />
+                <label for="reason">Reason</label>
+                <select id="reason">
+                  <option value="missing items">Missing Items</option>
+                </select>
+                <label for="message">Message</label>
+                <textarea id="message"></textarea>
+        
+                <button type="submit">Send</button>
+              </form>
+          </section>
+      </div>
+    </main>
+    <footer>
+        <p>(c) 2026 NilePantry - help@nilepantry.example - Every day 08:00 - 24:00</p>
+    </footer>
+  </body>
+</html>
