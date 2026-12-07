@@ -1,0 +1,43 @@
+{
+  "orderId": "NP-MAA-29874",
+  "placedAt": "2026-11-27T18:42",
+  "status": "out_for_delivery",
+  "statusLabel": "Out for delivery",
+  "estimatedArrival": "19:15",
+  "darkStore": {
+    "id": "MAA",
+    "name": "NilePantry Maadi",
+    "address": "Road 9, Maadi, Cairo"
+  },
+  "customer": {
+    "firstName": "Youssef",
+    "area": "Degla, Maadi",
+    "phoneMasked": "010 **** 4417"
+  },
+  "rider": {
+    "firstName": "Ahmed",
+    "vehicle": "Motorbike"
+  },
+  "timeline": [
+    { "step": "placed", "label": "Order placed", "time": "18:42", "done": true },
+    { "step": "confirmed", "label": "Confirmed by the store", "time": "18:44", "done": true },
+    { "step": "packing", "label": "Being packed", "time": "18:47", "done": true },
+    { "step": "out_for_delivery", "label": "Out for delivery", "time": "18:58", "done": true },
+    { "step": "delivered", "label": "Delivered", "time": null, "done": false }
+  ],
+  "items": [
+    { "productCode": "NP-1001", "name": "Full-cream milk 1 L", "quantity": 2, "unitPriceEgp": 42.00, "lineTotalEgp": 84.00 },
+    { "productCode": "NP-1012", "name": "Baladi bread pack of 10", "quantity": 1, "unitPriceEgp": 15.00, "lineTotalEgp": 15.00 },
+    { "productCode": "NP-1009", "name": "White eggs tray of 30", "quantity": 1, "unitPriceEgp": 210.00, "lineTotalEgp": 210.00 },
+    { "productCode": "NP-1014", "name": "Tomatoes 1 kg", "quantity": 2, "unitPriceEgp": 25.00, "lineTotalEgp": 50.00 },
+    { "productCode": "NP-1023", "name": "Basmati rice 1 kg", "quantity": 1, "unitPriceEgp": 95.00, "lineTotalEgp": 95.00 },
+    { "productCode": "NP-1006", "name": "Roumy cheese 250 g", "quantity": 1, "unitPriceEgp": 120.00, "lineTotalEgp": 120.00 }
+  ],
+  "subtotalEgp": 574.00,
+  "deliveryFeeEgp": 20.00,
+  "promoCode": "WELCOME30",
+  "discountEgp": 30.00,
+  "totalEgp": 564.00,
+  "payment": { "method": "cash", "label": "Cash on delivery" },
+  "support": { "email": "help@nilepantry.example", "hours": "Every day, 08:00 - 24:00" }
+}

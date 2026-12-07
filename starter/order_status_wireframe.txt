@@ -1,0 +1,61 @@
+NilePantry order-status page - wireframe (Sprint 1)
+===================================================
+All data comes from order_NP-MAA-29874.json. The page is static: type the data into the HTML by hand.
+Colours, fonts and marketing requests are in brand_notes.md.
+
+PHONE (about 360 px wide, one column, top to bottom)
++------------------------------------------+
+| [Skip to main content]                   |  <- link, visible when it has keyboard focus
+| NilePantry               Help  My orders |  <- header with the text logo and a nav
++------------------------------------------+
+| Order NP-MAA-29874                       |  <- the only h1 on the page
+| Out for delivery                         |  <- current status, large text
+| Arriving at about 19:15                  |
++------------------------------------------+
+| Order progress                           |  <- h2, an ordered list of the 5 steps
+| 1. Order placed ............ 18:42  done |
+| 2. Confirmed by the store .. 18:44  done |
+| 3. Being packed ............ 18:47  done |
+| 4. Out for delivery ........ 18:58  done |
+| 5. Delivered ............... not yet     |
++------------------------------------------+
+| Your items (6)                           |  <- h2, a table with a caption
+| Item                    Qty   Total EGP  |
+| Full-cream milk 1 L      2       84.00   |
+| ...                                      |
+| Subtotal                        574.00   |
+| Delivery fee                     20.00   |
+| Discount (WELCOME30)            -30.00   |
+| Total                           564.00   |
++------------------------------------------+
+| Delivery details                         |  <- h2: dark store, area, rider, payment
+| From: NilePantry Maadi, Road 9           |
+| To: Degla, Maadi                         |
+| Rider: Ahmed (motorbike)                 |
+| Payment: Cash on delivery                |
++------------------------------------------+
+| Need help with this order?               |  <- h2 and a form (action="#", no backend)
+| Order number  [NP-MAA-29874      ]       |
+| Mobile number [                  ]       |
+| Reason        [Missing item     v]       |  <- Missing item, Wrong item, Late delivery,
+| Message       [                  ]       |     Payment question, Other
+|               [                  ]       |
+| [ Send ]                                 |
++------------------------------------------+
+| (c) 2026 NilePantry - help@nilepantry.example - Every day 08:00 - 24:00
++------------------------------------------+
+
+LAPTOP (768 px and wider, two columns, content at most about 1100 px wide and centred)
++--------------------------------------------------------------------------+
+| NilePantry                                           Help    My orders   |
++--------------------------------------------------------------------------+
+| Order NP-MAA-29874      Out for delivery      Arriving at about 19:15    |
++-----------------------------------------------+--------------------------+
+| Order progress                                | Delivery details         |
+|                                               |                          |
+| Your items (table)                            | Need help with this      |
+|                                               | order? (form)            |
+|  (left column, about 2/3 of the width)        |  (right column, ~1/3)    |
++-----------------------------------------------+--------------------------+
+| footer                                                                   |
++--------------------------------------------------------------------------+
