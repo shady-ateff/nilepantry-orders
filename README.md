@@ -3,7 +3,6 @@ Live site: https://shady-ateff.github.io/nilepantry-orders/web/
 # NilePantry Orders Platform — Sprint 1
 
 **Author:** Shady Atef  
-**Role:** Junior FullStack Developer  
 **Repository:** https://github.com/shady-ateff/nilepantry-orders
 
 ## Repository Structure
