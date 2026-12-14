@@ -1,0 +1,31 @@
+{
+  "name": "nilepantry-orders",
+  "version": "1.0.0",
+  "description": "Live site: https://shady-ateff.github.io/nilepantry-orders/web/",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shady-ateff/nilepantry-orders.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/shady-ateff/nilepantry-orders/issues"
+  },
+  "homepage": "https://github.com/shady-ateff/nilepantry-orders#readme",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^7.0.2"
+  }
+}

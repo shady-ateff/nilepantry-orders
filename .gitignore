@@ -1,6 +1,8 @@
 .DS_Store
 Thumbs.db
-package.json
 *.tmp
 .vscode/
-.node_modules/
+node_modules/
+dist/
+expected_counts.md
+output_format.md
