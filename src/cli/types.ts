@@ -46,7 +46,7 @@ export interface OrderLine {
 }
 export interface CsvRow {
   lineNumber: number;
-  values: Map<string, string>; // {Col name : field value}
+  values: Record<string, string>; // {Col name : field value}
 }
 
 export interface Reject {
