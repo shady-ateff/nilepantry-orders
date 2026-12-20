@@ -86,4 +86,8 @@ export class Catalogue {
   public get size(): number {
     return this.products.size;
   }
+
+  public priceOf(productCode: string): number | undefined {
+    return this.products.get(productCode)?.pricePiastres;
+  }
 }

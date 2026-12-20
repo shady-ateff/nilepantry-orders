@@ -59,7 +59,7 @@ export interface Reject {
 
 export type ValidationResult =
   | { ok: true; line: OrderLine }
-  | { ok: false; line: Reject };
+  | { ok: false; reject: Reject };
 
 export interface TotalsLineReaded {
   linesRead: number;
