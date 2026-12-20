@@ -1,4 +1,5 @@
 import { Catalogue } from "./catalogue";
+import { parseDate } from "./dates";
 import {
   CsvRow,
   PAYMENT_METHODS,
@@ -44,11 +45,6 @@ export function isValidPaymentMethod(value: string): value is PaymentMethod {
   return PAYMENT_METHODS.some((pm) => pm === value);
 }
 
-// TODO: delete this stub and import `parseDate` from "./dates" once dates.ts is ready
-function parseDateStub(rawDate: string): string | null {
-  return rawDate.length > 0 ? rawDate : null;
-}
-
 /**
  * Validates order CSV rows against NilePantry's 8 business rules in fixed order.
  * Instantiate one OrderValidator per input file so duplicate and 30-line state
@@ -73,8 +69,6 @@ export class OrderValidator {
     const rawQuantity = (csvRow.values["quantity"] ?? "").trim();
     const paymentMethod = (csvRow.values["payment_method"] ?? "").trim();
 
-    // TODO: verify the exact order of checks 1–8 and reason names against output_format.md & types.ts
-
     // 1. Missing required fields
     if (
       this.hasMissingFields([
@@ -92,7 +86,7 @@ export class OrderValidator {
     }
 
     // 2. Date format & calendar validity
-    const orderedAt = parseDateStub(rawOrderedAt);
+    const orderedAt = parseDate(rawOrderedAt);
     if (orderedAt === null) {
       return this.reject(csvRow, sourceFileName, "bad_date");
     }
