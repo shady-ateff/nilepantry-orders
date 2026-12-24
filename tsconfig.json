@@ -4,10 +4,11 @@
     "module": "commonjs",
     "rootDir": "src",
     "outDir": "dist",
+    "types": ["jest", "node"],
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
   },
   "include": ["src"]
 }
