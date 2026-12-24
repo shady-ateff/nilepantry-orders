@@ -7,9 +7,10 @@ import { SummaryBuilder } from "./summary-builder";
 import { OrderLine, Reject, Summary } from "./types";
 
 function formatRejectsCsv(rejects: Reject[]): string {
-  const header = "file,line_number,order_id,product_code,reason";
+  const header = "file,line,order_id,product_code,reason";
   const lines = rejects.map(
-    (r) => `${r.file},${r.lineNumber},${r.orderId},${r.productCode},${r.reason}`,
+    (r) =>
+      `${r.file},${r.lineNumber},${r.orderId},${r.productCode},${r.reason}`,
   );
   return [header, ...lines].join("\n") + "\n";
 }
@@ -42,7 +43,7 @@ function extractStoreId(fileName: string): string {
 export async function run(
   dataDir: string,
   outDir: string,
-): Promise<{ summary: Summary; rejects: Reject[] }> {
+): Promise<{ summary: Summary; rejects: Reject[]; catalogueCount: number }> {
   let entries: string[];
   try {
     entries = await fs.readdir(dataDir);
@@ -66,7 +67,8 @@ export async function run(
     path.join(dataDir, "products.csv"),
     "utf-8",
   );
-  const catalogue = new Catalogue(parseCsv(productsText));
+  const productRows = parseCsv(productsText);
+  const catalogue = new Catalogue(productRows);
   const summaryBuilder = new SummaryBuilder(catalogue);
 
   await Promise.all(
@@ -105,32 +107,40 @@ export async function run(
     "utf-8",
   );
 
-  return { summary, rejects };
+  return { summary, rejects, catalogueCount: productRows.length };
 }
 
-function printReport(summary: Summary, outDir: string, elapsedMs: number): void {
-  console.log(`NilePantry Order Processor — done in ${elapsedMs} ms`);
+function printReport(
+  summary: Summary,
+  catalogueCount: number,
+  outArg: string,
+  elapsedMs: number,
+): void {
+  console.log("NilePantry order file processor");
   console.log(
-    `Files: ${summary.inputFiles.length} | Lines: ${summary.totals.linesRead} | Accepted: ${summary.totals.linesAccepted} | Rejected: ${summary.totals.linesRejected}`,
-  );
-  console.log(
-    `Orders: ${summary.totals.orders} | Units: ${summary.totals.units} | Revenue: ${summary.totals.revenueEgp.toFixed(2)} EGP`,
+    `Read ${summary.inputFiles.length} order files and ${catalogueCount} products in ${elapsedMs} ms`,
   );
   for (const s of summary.stores) {
     console.log(
-      `  ${s.storeId}: ${s.linesAccepted}/${s.linesRead} accepted, ${s.orders} orders, ${s.revenueEgp.toFixed(2)} EGP`,
+      `${s.storeId}  read ${s.linesRead}  accepted ${s.linesAccepted}  rejected ${s.linesRejected}`,
     );
   }
-  console.log(`Output written to: ${outDir}`);
+  const reasons = Object.entries(summary.rejectsByReason)
+    .map(([key, count]) => `${key} ${count}`)
+    .join(", ");
+  console.log(`Rejected by reason: ${reasons}`);
+  console.log(`Wrote ${outArg}/summary.json and ${outArg}/rejects.csv`);
 }
 
 if (require.main === module) {
   const start = Date.now();
   const { inputDir, outDir } = parseArgs(process.argv.slice(2));
+  const outLabel =
+    path.relative(process.cwd(), outDir).replace(/\\/g, "/") || ".";
 
   run(inputDir, outDir)
-    .then(({ summary }) => {
-      printReport(summary, outDir, Date.now() - start);
+    .then(({ summary, catalogueCount }) => {
+      printReport(summary, catalogueCount, outLabel, Date.now() - start);
     })
     .catch((err: unknown) => {
       const message = err instanceof Error ? err.message : String(err);

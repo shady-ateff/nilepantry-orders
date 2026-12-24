@@ -184,6 +184,9 @@ describe("CLI end-to-end (24 November 2026 expected counts)", () => {
 
       expect(JSON.parse(summaryJson).totals).toEqual(summary.totals);
       expect(rejectsCsv.trim().split("\n")).toHaveLength(63); // 1 header + 62 rejects
+      expect(rejectsCsv.split("\n")[0]).toBe(
+        "file,line,order_id,product_code,reason",
+      );
       expect(summaryJson).not.toMatch(/01[0125]\d{8}/);
       expect(rejectsCsv).not.toMatch(/01[0125]\d{8}/);
       expect(summaryJson).not.toContain("customerPhone");
