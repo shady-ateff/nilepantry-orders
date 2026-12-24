@@ -56,6 +56,7 @@ export class SummaryBuilder {
   private readonly stores = new Map<string, StoreAccumulator>();
   private readonly products = new Map<string, ProductAccumulator>();
   private readonly allRejects: Reject[] = [];
+  private readonly allOrderIds = new Set<string>();
 
   constructor(catalogue: Catalogue) {
     this.catalogue = catalogue;
@@ -127,6 +128,7 @@ export class SummaryBuilder {
     const lineRevenuePiastres = line.quantity * pricePiastres;
     storeAcc.linesAccepted += 1;
     storeAcc.orderIds.add(line.orderId);
+    this.allOrderIds.add(line.orderId);
     storeAcc.revenuePiastres += lineRevenuePiastres;
     storeAcc.units += line.quantity;
 
@@ -170,15 +172,6 @@ export class SummaryBuilder {
    * Produces the final Summary matching output_format.md.
    */
   public build(): Summary {
-    // TODO:
-    // 1. Sort store accumulators by storeId (A–Z)
-    // 2. Build `inputFiles` sorted A–Z
-    // 3. Map each store accumulator to StoreSummary (converting revenuePiastres -> revenueEgp)
-    // 4. Aggregate `totals` and top-level `rejectsByReason` across stores using reduce()
-    // 5. Filter products (units > 0), sort by revenuePiastres DESC then productCode ASC,
-    //    and build each product's `unitsByStore` with EVERY sorted storeId (defaulting to 0)
-    // 6. Return the Summary object with generatedAt: new Date().toISOString()
-
     const stores = [...this.stores.values()].sort((a, b) =>
       a.storeId.localeCompare(b.storeId),
     );
@@ -215,7 +208,7 @@ export class SummaryBuilder {
         linesRead: acc.linesRead + s.linesAccepted + s.linesRejected,
         linesAccepted: acc.linesAccepted + s.linesAccepted,
         linesRejected: acc.linesRejected + s.linesRejected,
-        orders: acc.orders + s.orderIds.size,
+        orders: this.allOrderIds.size,
         units: acc.units + s.units,
         revenuePiastres: acc.revenuePiastres + s.revenuePiastres,
       }),

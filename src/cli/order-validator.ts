@@ -147,7 +147,6 @@ export class OrderValidator {
   }
 
   private buildDuplicateKey(orderId: string, productCode: string): string {
-    // TODO: verify in output_format.md whether duplicate is (orderId + productCode) or full line
     return `${orderId}::${productCode}`;
   }
 

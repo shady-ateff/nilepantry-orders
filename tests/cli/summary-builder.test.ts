@@ -232,6 +232,24 @@ describe("SummaryBuilder", () => {
     expect(summary.products).toEqual([]);
   });
 
+  test("counts an order ID once across stores", () => {
+    const builder = new SummaryBuilder(makeCatalogue());
+    const makeLine = (storeId: "DOK" | "MAA"): OrderLine => ({
+      orderId: "O-SHARED",
+      storeId,
+      orderedAt: "2026-11-24T09:00",
+      customerArea: storeId,
+      productCode: "NP-1001",
+      quantity: 1,
+      paymentMethod: "cash",
+    });
+
+    builder.addFileResult("DOK", "orders_DOK.csv", [makeLine("DOK")], []);
+    builder.addFileResult("MAA", "orders_MAA.csv", [makeLine("MAA")], []);
+
+    expect(builder.build().totals.orders).toBe(1);
+  });
+
   test("throws if an accepted line references a product missing from catalogue", () => {
     const builder = new SummaryBuilder(makeCatalogue());
 
