@@ -1,0 +1,46 @@
+product_code,name,category,unit,price_egp
+NP-1001,Full-cream milk 1 L,Dairy,bottle,42.00
+NP-1002,Skimmed milk 1 L,Dairy,bottle,44.50
+NP-1003,Plain yoghurt 105 g,Dairy,cup,8.75
+NP-1004,Greek yoghurt 170 g,Dairy,cup,27.50
+NP-1005,White cheese 500 g,Dairy,pack,68.00
+NP-1006,Roumy cheese 250 g,Dairy,pack,120.00
+NP-1007,Butter 200 g,Dairy,pack,96.00
+NP-1008,Labneh 250 g,Dairy,tub,49.25
+NP-1009,White eggs tray of 30,Dairy,tray,210.00
+NP-1010,Fino bread pack of 5,Bakery,pack,22.00
+NP-1011,White toast bread 600 g,Bakery,pack,38.50
+NP-1012,Baladi bread pack of 10,Bakery,pack,15.00
+NP-1013,Plain croissant pack of 4,Bakery,pack,64.00
+NP-1014,Tomatoes 1 kg,Produce,kg,25.00
+NP-1015,Potatoes 1 kg,Produce,kg,21.50
+NP-1016,Red onions 1 kg,Produce,kg,18.00
+NP-1017,Cucumbers 1 kg,Produce,kg,30.00
+NP-1018,Bananas 1 kg,Produce,kg,45.00
+NP-1019,Oranges 1 kg,Produce,kg,28.75
+NP-1020,Lemons 500 g,Produce,bag,17.25
+NP-1021,Fresh molokhia 400 g,Produce,bag,23.00
+NP-1022,Egyptian rice 1 kg,Pantry,bag,36.00
+NP-1023,Basmati rice 1 kg,Pantry,bag,95.00
+NP-1024,Penne pasta 400 g,Pantry,pack,19.50
+NP-1025,Yellow lentils 1 kg,Pantry,bag,62.00
+NP-1026,Fava beans can 400 g,Pantry,can,21.25
+NP-1027,Sunflower oil 1.5 L,Pantry,bottle,135.00
+NP-1028,White sugar 1 kg,Pantry,bag,37.00
+NP-1029,Tahini 300 g,Pantry,jar,74.50
+NP-1030,Black tea 100 bags,Pantry,box,88.00
+NP-1031,Instant coffee 100 g,Pantry,jar,165.00
+NP-1032,Mineral water 1.5 L,Beverages,bottle,9.50
+NP-1033,Mineral water 6 x 1.5 L,Beverages,pack,54.00
+NP-1034,Orange juice 1 L,Beverages,carton,46.00
+NP-1035,Cola can 330 ml,Beverages,can,16.75
+NP-1036,Hibiscus drink 1 L,Beverages,bottle,32.00
+NP-1037,Chicken breast 1 kg,Meat and poultry,pack,245.00
+NP-1038,Minced beef 500 g,Meat and poultry,pack,210.00
+NP-1039,Whole chicken 1.2 kg,Meat and poultry,piece,198.00
+NP-1040,Dishwashing liquid 1 L,Cleaning,bottle,58.00
+NP-1041,Laundry powder 2.5 kg,Cleaning,bag,189.00
+NP-1042,Kitchen towels 2 rolls,Cleaning,pack,41.50
+NP-1043,Potato chips 75 g,Snacks,bag,15.00
+NP-1044,Dark chocolate bar 100 g,Snacks,bar,52.25
+NP-1045,Roasted peanuts 250 g,Snacks,bag,48.00
