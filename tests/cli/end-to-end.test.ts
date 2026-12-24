@@ -191,4 +191,79 @@ describe("CLI end-to-end (24 November 2026 expected counts)", () => {
       await fs.rm(tmpOutDir, { recursive: true, force: true });
     }
   });
+  test("processes small fixture folder in tests/cli/fixtures/", async () => {
+    const fixturesDir = path.resolve(process.cwd(), "tests/cli/fixtures");
+    const tmpOutDir = await fs.mkdtemp(
+      path.join(os.tmpdir(), "nilepantry-fix-"),
+    );
+
+    try {
+      const { summary, rejects } = await run(fixturesDir, tmpOutDir);
+
+      expect(summary.totals).toEqual({
+        linesRead: 7,
+        linesAccepted: 3,
+        linesRejected: 4,
+        orders: 2,
+        units: 6,
+        revenueEgp: 172.5, // (2*42) + (3*15.5) + (1*42)
+      });
+      expect(rejects.map((r) => r.reason)).toEqual([
+        "bad_date",
+        "bad_phone",
+        "unknown_product",
+        "duplicate_line",
+      ]);
+    } finally {
+      await fs.rm(tmpOutDir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("CLI error handling", () => {
+  test("throws when input folder does not exist", async () => {
+    const missingDir = path.join(os.tmpdir(), "nilepantry-does-not-exist-12345");
+    const tmpOutDir = await fs.mkdtemp(path.join(os.tmpdir(), "nilepantry-out-"));
+
+    try {
+      await expect(run(missingDir, tmpOutDir)).rejects.toThrow(
+        "Input folder not found",
+      );
+    } finally {
+      await fs.rm(tmpOutDir, { recursive: true, force: true });
+    }
+  });
+
+  test("throws when products.csv is missing", async () => {
+    const tmpInDir = await fs.mkdtemp(path.join(os.tmpdir(), "nilepantry-in-"));
+    const tmpOutDir = await fs.mkdtemp(path.join(os.tmpdir(), "nilepantry-out-"));
+
+    try {
+      await expect(run(tmpInDir, tmpOutDir)).rejects.toThrow(
+        "Missing products.csv",
+      );
+    } finally {
+      await fs.rm(tmpInDir, { recursive: true, force: true });
+      await fs.rm(tmpOutDir, { recursive: true, force: true });
+    }
+  });
+
+  test("throws when no orders_*.csv files exist", async () => {
+    const tmpInDir = await fs.mkdtemp(path.join(os.tmpdir(), "nilepantry-in-"));
+    const tmpOutDir = await fs.mkdtemp(path.join(os.tmpdir(), "nilepantry-out-"));
+
+    try {
+      await fs.writeFile(
+        path.join(tmpInDir, "products.csv"),
+        "product_code,name,category,unit,price_egp\n",
+        "utf-8",
+      );
+      await expect(run(tmpInDir, tmpOutDir)).rejects.toThrow(
+        "No orders_*.csv files found",
+      );
+    } finally {
+      await fs.rm(tmpInDir, { recursive: true, force: true });
+      await fs.rm(tmpOutDir, { recursive: true, force: true });
+    }
+  });
 });

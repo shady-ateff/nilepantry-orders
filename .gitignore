@@ -6,3 +6,4 @@ node_modules/
 dist/
 expected_counts.md
 output_format.md
+coverage/
